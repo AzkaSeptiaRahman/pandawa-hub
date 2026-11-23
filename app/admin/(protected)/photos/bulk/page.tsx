@@ -25,6 +25,7 @@ type Event = {
   id: number;
   name: string;
   type: string;
+  status?: string;
 };
 
 type GraduateOption = {
@@ -130,11 +131,16 @@ export default function BulkUpload() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch(`${API}/api/admin/events/options`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      // Event non-aktif ikut ditampilkan: status hanya menyembunyikan
+      // event dari sisi publik, pengisian foto tetap boleh untuk event lama.
+      const response = await fetch(
+        `${API}/api/admin/events/options?includeInactive=true`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       const data = await response.json();
 
@@ -439,6 +445,9 @@ export default function BulkUpload() {
               {events.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
+                  {item.status && item.status !== "active"
+                    ? " (inactive)"
+                    : ""}
                 </option>
               ))}
             </Select>
