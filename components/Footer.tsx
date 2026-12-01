@@ -56,7 +56,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://wa.me/62XXXXXXXXXX"
+                href="https://wa.me/6285117627704?text=Hai%20Pandawa%20Kreasi%20Nusantara!%20Aku%20dapat%20kontak%20dari%20Web%20nih.%20Mau%20tanya-tanya%20tentang%20layanan%20Pandawa.%20Bisa%20bantu?"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-mid transition hover:text-hi"
